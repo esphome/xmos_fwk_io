@@ -24,6 +24,9 @@ on:
   # Allow manually triggering of the workflow.
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+
 env:
   DOC_BUILDER_IMAGE: 'ghcr.io/xmos/xmosdoc:v4.0'
 
@@ -46,7 +49,7 @@ jobs:
           docker run --rm -t -u "$(id -u):$(id -g)" -v ${{ github.workspace }}:/build ${DOC_BUILDER_IMAGE} -vv
 
       - name: Save documentation artifacts
-        uses: actions/upload-artifact@ff15f0306b3f739f7b6fd43fb5d26cd321bd4de5  # v3.2.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: fwk_io_docs
           path: ./doc/_build
