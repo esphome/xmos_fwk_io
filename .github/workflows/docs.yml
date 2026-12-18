@@ -24,6 +24,9 @@ on:
   # Allow manually triggering of the workflow.
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+
 env:
   DOC_BUILDER_IMAGE: 'ghcr.io/xmos/xmosdoc:v4.0'
 

@@ -28,6 +28,9 @@ on:
         description: 'Force Driver Testing? (yes/no)'
         default: 'no'
 
+permissions:
+  contents: read
+
 env:
   FWK_IO_TESTER_IMAGE: 'ghcr.io/xmos/fwk_io_tester:develop'
 
@@ -36,6 +39,9 @@ jobs:
   changes:
     runs-on: ubuntu-latest
     name: Change detection
+    permissions:
+      contents: read
+      pull-requests: read  # dorny/paths-filter lists the files of a pull request
     # Set job outputs to values from filter step
     outputs:
       i2c: ${{ github.event.inputs.run_driver_tests == 'yes' || steps.filter.outputs.i2c }}
