@@ -19,8 +19,7 @@ on:
   workflow_dispatch: {}
 
 
-permissions:
-  contents: read
+permissions: {}
 
 env:
   REGISTRY: ghcr.io
